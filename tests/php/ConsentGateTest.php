@@ -59,7 +59,7 @@ class ConsentGateTest extends SapphireTest
     public function testWithCookieconsentInstalledTagsArePriorBlockedAndFailClosed(): void
     {
         if (!class_exists('SilverShop\\CookieConsent\\ConsentState')) {
-            $this->markTestSkipped('silvershop/cookieconsent is not installed.');
+            $this->markTestSkipped('silvershop-suite/cookieconsent is not installed.');
         }
         // Default config → the real consent class is used.
         $gate = ConsentGate::create();

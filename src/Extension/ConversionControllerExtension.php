@@ -8,7 +8,7 @@ use SilverShop\ConversionTracking\Service\ConversionEventService;
 use SilverStripe\Core\Extension;
 
 /**
- * The always-on page seam (mirrors how silvershop/cookieconsent injects — a ContentController extension's
+ * The always-on page seam (mirrors how silvershop-suite/cookieconsent injects — a ContentController extension's
  * onAfterInit + Requirements, never a theme edit). On every front-end page it:
  *
  *  - emits each active connector's once-per-page base tag (Pixel init / gtag loader), consent-gated;

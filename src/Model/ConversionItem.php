@@ -7,8 +7,8 @@ namespace SilverShop\ConversionTracking\Model;
 /**
  * One line item inside a {@see ConversionEvent} — the platform-neutral shape a connector turns into a Meta
  * `contents[]` entry or a GA4 `items[]` entry. The {@see self::$id} is the shared product identity
- * ({@see \SilverShop\CatalogData\CatalogProductData::feedId()} when silvershop/catalog-data is installed, otherwise
- * the identical-rule fallback) so the ad-platform catalogue match and the product feed's `g:id` agree by
+ * ({@see \SilverShop\CatalogData\CatalogProductData::feedId()} when silvershop-suite/catalog-data is installed,
+ * otherwise the identical-rule fallback) so the ad-platform catalogue match and the product feed's `g:id` agree by
  * construction.
  */
 final class ConversionItem

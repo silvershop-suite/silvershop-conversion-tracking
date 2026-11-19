@@ -18,7 +18,7 @@ use SilverStripe\Core\Extension;
  * to see it. It uses the SAME {@see PurchaseEventBuilder} as the server seam, so the pixel and the queued CAPI send
  * carry the identical `event_id = purchase.{OrderID}` and Meta/Google de-duplicate.
  *
- * With silvershop/order-confirmation installed this is the unified `checkout/complete/{ID}` success render; the
+ * With silvershop-suite/order-confirmation installed this is the unified `checkout/complete/{ID}` success render; the
  * `order` action covers core's guest/member order view as the fallback. It never runs the server path — that is
  * {@see PurchaseTrackingExtension}'s job on `onPaid`.
  *
@@ -29,9 +29,9 @@ class PurchaseConfirmationExtension extends Extension
     use Configurable;
 
     /**
-     * Route actions on which a paid order's client Purchase may fire. `complete` = silvershop/order-confirmation's
-     * unified success render; `order` = core's guest/member order view (the fallback when order-confirmation is
-     * absent).
+     * Route actions on which a paid order's client Purchase may fire. `complete` =
+     * silvershop-suite/order-confirmation's unified success render; `order` = core's guest/member order view (the
+     * fallback when order-confirmation is absent).
      *
      * @var array<int, string>
      */

@@ -25,7 +25,7 @@ SilverShop\Model\Order:
     - SilverShop\ConversionTracking\Extension\CartTrackingExtension
     - SilverShop\ConversionTracking\Extension\PurchaseTrackingExtension
 ---
-# Connector registry. Each connector module (silvershop/conversion-tracking-meta, …-google) adds its own entry
+# Connector registry. Each connector module (silvershop-suite/conversion-tracking-meta, …-google) adds its own entry
 # under `providers` and switches itself on under `active`; the core ships empty, so it emits only the always-on
 # GA4 `dataLayer` until a connector is installed + configured.
 SilverShop\ConversionTracking\Provider\ConversionProviderRegistry:

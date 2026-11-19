@@ -13,8 +13,8 @@ use SilverStripe\Dev\SapphireTest;
 /**
  * content_ids / item_id = the shared feed id. Exercises BOTH paths:
  *  - the identical-rule FALLBACK (forced on by pointing catalog_factory_class at a non-existent class), proving a
- *    shop without silvershop/catalog-data still gets ids that match the feed's rule;
- *  - DELEGATION to silvershop/catalog-data when installed (the id must equal its feedId()), skipped on a bare
+ *    shop without silvershop-suite/catalog-data still gets ids that match the feed's rule;
+ *  - DELEGATION to silvershop-suite/catalog-data when installed (the id must equal its feedId()), skipped on a bare
  *    install.
  */
 class ConversionItemFactoryTest extends SapphireTest
@@ -123,7 +123,7 @@ class ConversionItemFactoryTest extends SapphireTest
     {
         $catalogClass = 'SilverShop\\CatalogData\\CatalogProductDataFactory';
         if (!class_exists($catalogClass)) {
-            $this->markTestSkipped('silvershop/catalog-data is not installed.');
+            $this->markTestSkipped('silvershop-suite/catalog-data is not installed.');
         }
 
         // Default config → the factory must delegate, so its id equals catalog-data's feedId() exactly.

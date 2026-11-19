@@ -11,7 +11,7 @@ use SilverStripe\Core\Injector\Injectable;
 use SilverStripe\ORM\FieldType\DBHTMLText;
 
 /**
- * The single binding point to silvershop/cookieconsent — conversion-tracking is a CONSUMER of its consent API, it
+ * The single binding point to silvershop-suite/cookieconsent — conversion-tracking is a CONSUMER of its consent API, it
  * does not reinvent any of it. Everything the module emits (the `dataLayer` push, each connector's base + per-event
  * tags) and every server-side send is gated here on a cookieconsent category: Meta → `marketing`, GA4 →
  * `statistics`, Google Ads → `marketing`.
@@ -55,7 +55,7 @@ class ConsentGate
     private static string $consent_state_class = ConsentState::class;
 
     /**
-     * Whether silvershop/cookieconsent is installed (so the real consent API is available).
+     * Whether silvershop-suite/cookieconsent is installed (so the real consent API is available).
      */
     public function available(): bool
     {

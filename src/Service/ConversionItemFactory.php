@@ -18,8 +18,9 @@ use SilverStripe\ORM\DataObject;
  * ({@see ConversionItem::$id}) is the shared feed id so the ad platforms' catalogue match lines up with the product
  * feed's `g:id` BY CONSTRUCTION:
  *
- *  - when silvershop/catalog-data is installed we delegate the id to its cheap {@see CatalogProductDataFactory::feedId()}
- *    (the one source of truth — the config, and therefore the id, is shared with the feed and SEO);
+ *  - when silvershop-suite/catalog-data is installed we delegate the id to its cheap
+ *    {@see CatalogProductDataFactory::feedId()} (the one source of truth — the config, and therefore the id, is shared
+ *    with the feed and SEO);
  *  - when it is absent we fall back to an id extractor that implements the IDENTICAL rule (SKU-first,
  *    `product-{ID}` / `{parentFeedId}-{variationID}`, ≤50 chars), reading a mirrored {@see self::$id_source} /
  *    {@see self::$id_max_length} config, so the two can never diverge.
@@ -51,7 +52,7 @@ class ConversionItemFactory
     /**
      * The catalog-data factory class that, when present, is the shared source of truth. Overridable in config (to a
      * non-existent class) so the identical-rule fallback can be exercised deterministically in a test even where
-     * silvershop/catalog-data is installed.
+     * silvershop-suite/catalog-data is installed.
      */
     private static string $catalog_factory_class = CatalogProductDataFactory::class;
 
@@ -94,7 +95,7 @@ class ConversionItemFactory
     }
 
     /**
-     * Brand title, read from silvershop/brands' Brand() relation when present (guarded). A variation inherits its
+     * Brand title, read from silvershop-suite/brands' Brand() relation when present (guarded). A variation inherits its
      * parent product's brand. Null when brands is absent or no brand is set.
      */
     private function brand(Buyable $buyable): ?string
@@ -113,8 +114,8 @@ class ConversionItemFactory
     }
 
     /**
-     * Resolved GTIN from silvershop/product-identity (which owns the variant→product fallback), guarded. Null when
-     * that module is absent or no code is set.
+     * Resolved GTIN from silvershop-suite/product-identity (which owns the variant→product fallback), guarded. Null
+     * when that module is absent or no code is set.
      */
     private function gtin(Buyable $buyable): ?string
     {

@@ -9,12 +9,12 @@ use SilverShop\ConversionTracking\Model\ConversionEvent;
 
 /**
  * The published seam between the conversion-tracking core and one ad platform (Meta, Google, …) — the conversion
- * analogue of silvershop/newsletter's {@see \SilverShop\Newsletter\Provider\NewsletterProvider} and
- * silvershop/search's SearchBackend. The core owns the normalised {@see ConversionEvent}, the consent gate, the
+ * analogue of silvershop-suite/newsletter's {@see \SilverShop\Newsletter\Provider\NewsletterProvider} and
+ * silvershop-suite/search's SearchBackend. The core owns the normalised {@see ConversionEvent}, the consent gate, the
  * lifecycle seams, the always-on `dataLayer` emit and the queued dispatch framework; a provider is the thin client
  * that turns an event into THAT platform's client tag(s) and server payload.
  *
- * Connectors live in their own module (silvershop/conversion-tracking-meta, …-google) so a shop pulls only the
+ * Connectors live in their own module (silvershop-suite/conversion-tracking-meta, …-google) so a shop pulls only the
  * platform clients it uses. Each registers in config against a stable key and is marked active; it only takes
  * effect once {@see self::isConfigured()} is true (its pixel/measurement id + token are present in the env).
  */

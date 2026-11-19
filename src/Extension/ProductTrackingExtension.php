@@ -16,7 +16,7 @@ use SilverStripe\Core\Extension;
 
 /**
  * ViewContent / `view_item` — minted on a product-page view. Mirrors the hook location and eligibility idiom of
- * silvershop/analytics' ProductViewTrackingExtension (GET, not AJAX, the bare product page — not Form /
+ * silvershop-suite/analytics' ProductViewTrackingExtension (GET, not AJAX, the bare product page — not Form /
  * AddProductForm sub-actions), but EMITS a browser event instead of recording a reporting row. The product is read
  * from {@see \SilverShop\Page\ProductController::data()}; `content_type` is `product_group` when the product has
  * variations, else `product`.
