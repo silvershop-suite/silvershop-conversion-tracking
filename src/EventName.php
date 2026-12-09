@@ -11,8 +11,10 @@ namespace SilverShop\ConversionTracking;
  * snake_case ecommerce events ({@see self::ga4Name()}, which is also the backing value because the always-on
  * `dataLayer` emit is GA4-shaped).
  *
- * v1 uses PAGE_VIEW, VIEW_CONTENT, ADD_TO_CART, INITIATE_CHECKOUT and PURCHASE. ADD_PAYMENT_INFO is defined for the
- * v2 on-site multi-step-payment seam and is not emitted by any v1 hook.
+ * PAGE_VIEW, VIEW_CONTENT, ADD_TO_CART, INITIATE_CHECKOUT and PURCHASE are emitted with either checkout.
+ * ADD_SHIPPING_INFO and ADD_PAYMENT_INFO are emitted by the stepped checkout's steps
+ * ({@see \SilverShop\ConversionTracking\Extension\SteppedCheckoutTrackingExtension}). Meta has no standard event
+ * for shipping info, so {@see self::metaName()} gives ADD_SHIPPING_INFO a custom-event name.
  */
 enum EventName: string
 {
@@ -20,6 +22,7 @@ enum EventName: string
     case VIEW_CONTENT = 'view_item';
     case ADD_TO_CART = 'add_to_cart';
     case INITIATE_CHECKOUT = 'begin_checkout';
+    case ADD_SHIPPING_INFO = 'add_shipping_info';
     case ADD_PAYMENT_INFO = 'add_payment_info';
     case PURCHASE = 'purchase';
 
@@ -33,7 +36,8 @@ enum EventName: string
     }
 
     /**
-     * The Meta Pixel / Conversions API standard-event name, e.g. `ViewContent`.
+     * The Meta Pixel / Conversions API standard-event name, e.g. `ViewContent` (a custom-event name for
+     * ADD_SHIPPING_INFO, which Meta has no standard event for).
      */
     public function metaName(): string
     {
@@ -42,6 +46,7 @@ enum EventName: string
             self::VIEW_CONTENT => 'ViewContent',
             self::ADD_TO_CART => 'AddToCart',
             self::INITIATE_CHECKOUT => 'InitiateCheckout',
+            self::ADD_SHIPPING_INFO => 'AddShippingInfo',
             self::ADD_PAYMENT_INFO => 'AddPaymentInfo',
             self::PURCHASE => 'Purchase',
         };

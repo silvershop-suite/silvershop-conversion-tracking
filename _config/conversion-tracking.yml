@@ -16,9 +16,12 @@ SilverShop\Page\ProductController:
   extensions:
     - SilverShop\ConversionTracking\Extension\ProductTrackingExtension
 
+# CheckoutTrackingExtension covers the one-page checkout, SteppedCheckoutTrackingExtension core's stepped checkout
+# (it only acts when the checkout uses steps).
 SilverShop\Page\CheckoutPageController:
   extensions:
     - SilverShop\ConversionTracking\Extension\CheckoutTrackingExtension
+    - SilverShop\ConversionTracking\Extension\SteppedCheckoutTrackingExtension
 
 SilverShop\Model\Order:
   extensions:

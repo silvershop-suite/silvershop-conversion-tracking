@@ -26,6 +26,10 @@ class EventModelTest extends SapphireTest
         $this->assertSame('add_to_cart', EventName::ADD_TO_CART->ga4Name());
         $this->assertSame('InitiateCheckout', EventName::INITIATE_CHECKOUT->metaName());
         $this->assertSame('begin_checkout', EventName::INITIATE_CHECKOUT->ga4Name());
+        $this->assertSame('AddShippingInfo', EventName::ADD_SHIPPING_INFO->metaName());
+        $this->assertSame('add_shipping_info', EventName::ADD_SHIPPING_INFO->ga4Name());
+        $this->assertSame('AddPaymentInfo', EventName::ADD_PAYMENT_INFO->metaName());
+        $this->assertSame('add_payment_info', EventName::ADD_PAYMENT_INFO->ga4Name());
         $this->assertSame('Purchase', EventName::PURCHASE->metaName());
         $this->assertSame('purchase', EventName::PURCHASE->ga4Name());
         $this->assertSame('PageView', EventName::PAGE_VIEW->metaName());

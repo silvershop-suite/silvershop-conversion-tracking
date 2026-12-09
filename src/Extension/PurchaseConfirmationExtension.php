@@ -22,6 +22,9 @@ use SilverStripe\Core\Extension;
  * `order` action covers core's guest/member order view as the fallback. It never runs the server path — that is
  * {@see PurchaseTrackingExtension}'s job on `onPaid`.
  *
+ * It fires once per order per session: a reload of the order page, or viewing the order again from the account,
+ * sends no second Purchase. The same holds for either checkout (one-page or stepped), which both end on this page.
+ *
  * @extends Extension<\SilverStripe\CMS\Controllers\ContentController>
  */
 class PurchaseConfirmationExtension extends Extension
@@ -36,6 +39,11 @@ class PurchaseConfirmationExtension extends Extension
      * @var array<int, string>
      */
     private static array $confirmation_actions = ['complete', 'order'];
+
+    /**
+     * Session key holding the orders whose Purchase this session already sent (the most recent few).
+     */
+    private static string $session_key = 'SilverShop.ConversionTracking.PurchasesSent';
 
     public function onAfterInit(): void
     {
@@ -58,13 +66,34 @@ class PurchaseConfirmationExtension extends Extension
         if (!$order || !$order->exists() || !$order->IsPaid()) {
             return;
         }
-        if (!$this->viewerMaySee($order, $request)) {
+        if (!$this->viewerMaySee($order, $request) || !$this->firstTimeThisSession($order, $request)) {
             return;
         }
 
         $service = ConversionEventService::create();
         $event = PurchaseEventBuilder::create()->forOrder($order, $request);
         $service->clientEmit($service->stampConsent($event), false);
+    }
+
+    /**
+     * Whether this session hasn't sent the order's Purchase yet; records it as sent. Without a session (no browser)
+     * there is nothing to remember, so it is always the first time.
+     */
+    private function firstTimeThisSession(Order $order, HTTPRequest $request): bool
+    {
+        if (!$request->hasSession()) {
+            return true;
+        }
+        $session = $request->getSession();
+        $key = (string) static::config()->get('session_key');
+        $sent = array_map('intval', (array) $session->get($key));
+        if (in_array((int) $order->ID, $sent, true)) {
+            return false;
+        }
+        $sent[] = (int) $order->ID;
+        $session->set($key, array_slice($sent, -20));
+
+        return true;
     }
 
     /**

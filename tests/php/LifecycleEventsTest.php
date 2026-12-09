@@ -9,12 +9,21 @@ use SilverShop\ConversionTracking\Extension\CartTrackingExtension;
 use SilverShop\ConversionTracking\Extension\CheckoutTrackingExtension;
 use SilverShop\ConversionTracking\Extension\ProductTrackingExtension;
 use SilverShop\ConversionTracking\Model\ConversionEvent;
+use SilverShop\ConversionTracking\Service\ConsentGate;
 use SilverShop\ConversionTracking\Service\PurchaseEventBuilder;
+use SilverShop\Cart\ShoppingCart;
 use SilverShop\Model\Order;
 use SilverShop\Model\Variation\Variation;
+use SilverShop\Page\CheckoutPageController;
 use SilverShop\Page\Product;
+use SilverStripe\Control\HTTPRequest;
+use SilverStripe\Control\Session;
 use SilverStripe\Core\Config\Config;
 use SilverStripe\Dev\SapphireTest;
+use SilverStripe\Forms\FieldList;
+use SilverStripe\Forms\Form;
+use SilverStripe\View\Requirements;
+use SilverStripe\View\Requirements_Backend;
 
 /**
  * The four lifecycle seams each mint the right normalised event — ViewContent, AddToCart, InitiateCheckout and
@@ -128,6 +137,25 @@ class LifecycleEventsTest extends SapphireTest
         $this->assertSame(EventName::INITIATE_CHECKOUT, $event->name);
         $this->assertSame('RJ-001', $event->contentIds()[0]);
         $this->assertSame(round((float) $order->Total(), 2), $event->value);
+    }
+
+    public function testTheOnePageCheckoutFormSendsBeginCheckout(): void
+    {
+        Config::modify()->set(ConsentGate::class, 'consent_state_class', '\\NoConsentModule');
+        Config::modify()->set(ConsentGate::class, 'assume_consent_without_module', true);
+        Requirements::set_backend(Requirements_Backend::create());
+        ShoppingCart::singleton()->setCurrent($this->orderWith($this->newProduct(), 1));
+
+        $controller = CheckoutPageController::create();
+        $request = new HTTPRequest('GET', '/checkout');
+        $request->setSession(new Session([]));
+        $controller->setRequest($request);
+        $form = Form::create($controller, 'OrderForm', FieldList::create(), FieldList::create());
+        $controller->extend('updateOrderForm', $form);
+
+        $keys = array_keys(Requirements::backend()->getCustomHeadTags());
+        $this->assertCount(1, $keys);
+        $this->assertStringStartsWith('SilverShopCT-begin_checkout-', (string) $keys[0]);
     }
 
     public function testPurchaseEventUsesDeterministicDedupId(): void

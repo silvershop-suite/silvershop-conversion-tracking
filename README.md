@@ -71,12 +71,41 @@ Every seam mints a platform-neutral `ConversionEvent` (`src/Model/`):
 |---|---|
 | ViewContent / `view_item` | `ProductController::onAfterInit` (bare product page) |
 | AddToCart / `add_to_cart` | `Order::afterAdd` — **deferred**: queued in session, drained on the next render (the add action redirects/AJAX-returns) |
-| InitiateCheckout / `begin_checkout` | `CheckoutPageController::updateOrderForm` (checkout form render) |
+| InitiateCheckout / `begin_checkout` | one-page: `CheckoutPageController::updateOrderForm` (checkout form render); stepped: the first step page |
+| `add_shipping_info` (stepped checkout) | the first step page after the delivery step |
+| AddPaymentInfo / `add_payment_info` (stepped checkout) | the first step page after the payment method step, else the summary step |
 | Purchase (server truth) | `Order::onPaid` — fires once on the paid transition (the webhook truth for async iDEAL/Mollie), enqueues the dispatch job |
-| Purchase (client) | the confirmed-paid confirmation render (`checkout/complete/{ID}` / `order`), access-gated + `IsPaid()` only — never pending |
+| Purchase (client) | the confirmed-paid confirmation render (`checkout/complete/{ID}` / `order`), access-gated + `IsPaid()` only — never pending; once per order per session |
 
 All tags are injected via a `ContentController` extension + `Requirements` (exactly how `silvershop-suite/cookieconsent`
 injects) — **the module never edits a theme template**.
+
+### The stepped checkout
+
+With core's stepped checkout (`SteppedCheckoutExtension::setupSteps()`), `SteppedCheckoutTrackingExtension` sends
+the checkout events from the steps instead of the one-page form, each **once per order**, on the first step page the
+customer sees at or past the point it marks:
+
+| Event | Step |
+|---|---|
+| `begin_checkout` | the first step page (`membership` / `contactdetails` / whichever the checkout starts with) |
+| `add_shipping_info` | a step after the delivery step (`shippingmethod` of `silvershop/shipping` when the checkout has it, else `shippingaddress`), once the order has a delivery address |
+| `add_payment_info` | a step after `paymentmethod` (the summary), or the `summary` step when the checkout has no payment method step |
+| `purchase` | the paid order page, exactly as with the one-page checkout (see above) |
+
+The events go out on a rendered step page; a step that only redirects (the summary to an incomplete step, the payment
+step with one payment method) sends nothing. The events sent are remembered in the session for the cart, so a reload
+or going back to an earlier step sends none again. Consent is the same as for the one-page checkout. The steps that
+mark the shipping and payment events are configurable:
+
+```yaml
+SilverShop\ConversionTracking\Extension\SteppedCheckoutTrackingExtension:
+  shipping_step: auto   # 'auto', another step name, or '' to send no add_shipping_info
+  payment_step: auto    # 'auto', another step name, or '' to send no add_payment_info
+```
+
+Meta has no standard event for shipping info: `add_shipping_info` reaches the Pixel as the custom name
+`AddShippingInfo`.
 
 ### Deduplication
 
